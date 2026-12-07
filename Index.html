@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Panel - Signature Holdings (PVT) Ltd</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal {
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .sidebar-link {
+            transition: all 0.2s ease-in-out;
+        }
+        .sidebar-link:hover, .sidebar-link.active {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            transform: translateX(4px);
+        }
+        #login-screen {
+            background: linear-gradient(to right, #000428, #004e92);
+        }
+        #document-content {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        #document-content h1, #document-content h2 {
+            font-weight: bold;
+            margin-top: 1.2em;
+            margin-bottom: 0.6em;
+        }
+        #document-content h1 { font-size: 1.5em; text-align: center; }
+        #document-content h2 { font-size: 1.2em; }
+        #document-content p { margin-bottom: 1em; }
+        #document-content ul { list-style-type: disc; margin-left: 2em; margin-bottom: 1em; }
+    </style>
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="fixed top-0 left-0 w-full h-full flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg shadow-2xl w-full max-w-sm text-center">
+            <h1 class="text-2xl font-bold text-gray-800">Signature Holdings</h1>
+            <p class="text-sm text-gray-500 mb-6">(PVT) Ltd</p>
+            <h2 class="text-xl font-semibold mb-4 text-gray-700">HR Panel Login</h2>
+            <form id="login-form">
+                <input type="password" id="password" placeholder="Enter Password" class="w-full p-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-blue-500 focus:border-blue-500" required>
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition duration-300">Login</button>
+                <p id="login-error" class="text-red-500 text-sm mt-4 hidden">Incorrect Password. Please try again.</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application Container -->
+    <div id="main-content" class="h-screen w-full hidden">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-blue-900 text-white flex flex-col no-print">
+            <div class="p-6 text-center border-b border-blue-800">
+                <h1 class="text-2xl font-bold">Signature Holdings</h1>
+                <p class="text-xs text-blue-300">(PVT) Ltd</p>
+            </div>
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="#" id="nav-dashboard" class="sidebar-link active flex items-center px-4 py-2 rounded-lg">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    Dashboard
+                </a>
+                <a href="#" id="nav-employees" class="sidebar-link flex items-center px-4 py-2 rounded-lg">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M15 21a6 6 0 00-9-5.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-3-5.197m0 0A4 4 0 0012 4.354m0 5.292a4 4 0 010 5.292m0 0H3a2 2 0 01-2-2V7a2 2 0 012-2h18a2 2 0 012 2v10a2 2 0 01-2 2h-3m-6 0a4 4 0 00-4-4h-2a4 4 0 00-4 4m0 0a4 4 0 004 4h2a4 4 0 004-4m0 0v-4m0 4h-2m0 0h-2"></path></svg>
+                    Employees
+                </a>
+                <a href="#" id="nav-payroll" class="sidebar-link flex items-center px-4 py-2 rounded-lg">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 8h6m-5 4h4m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Payroll
+                </a>
+                <a href="#" id="nav-leaves" class="sidebar-link flex items-center px-4 py-2 rounded-lg">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    Leave Management
+                </a>
+                 <a href="#" id="nav-documents" class="sidebar-link flex items-center px-4 py-2 rounded-lg">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Documents
+                </a>
+                <a href="#" id="nav-advances" class="sidebar-link flex items-center px-4 py-2 rounded-lg">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    Salary Advances
+                </a>
+                <a href="#" id="nav-commissions" class="sidebar-link flex items-center px-4 py-2 rounded-lg">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    Commissions
+                </a>
+                <a href="#" id="nav-reports" class="sidebar-link flex items-center px-4 py-2 rounded-lg">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Reports
+                </a>
+                <a href="#" id="nav-settings" class="sidebar-link flex items-center px-4 py-2 rounded-lg">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    Settings
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 lg:p-10 overflow-auto">
+            
+            <!-- Dashboard Page -->
+            <div id="page-dashboard" class="page">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">HR Dashboard</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">Total Employees</p>
+                            <p id="dashboard-total-employees" class="text-3xl font-bold text-blue-600">0</p>
+                        </div>
+                        <div class="bg-blue-100 p-3 rounded-full">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.653-.124-1.28-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.653.124-1.28.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">Total Designations</p>
+                            <p id="dashboard-total-designations" class="text-3xl font-bold text-green-600">0</p>
+                        </div>
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">This Month's Payroll</p>
+                            <p id="dashboard-total-payroll" class="text-3xl font-bold text-yellow-600">LKR 0.00</p>
+                        </div>
+                        <div class="bg-yellow-100 p-3 rounded-full">
+                            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01M12 6v-1m0-1V4m0 2v1m0 0v1m0-1.01V10m0 4.01V14m0 0v1m0 0v1m0-2.01V12m0 6v-1m0 0v-1m0 2v-1"></path></svg>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">This Month's Commissions</p>
+                            <p id="dashboard-total-commissions" class="text-3xl font-bold text-red-600">LKR 0.00</p>
+                        </div>
+                        <div class="bg-red-100 p-3 rounded-full">
+                            <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-lg font-semibold text-gray-700 mb-4">Payroll Distribution by Department</h3>
+                        <canvas id="payrollChart"></canvas>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-lg font-semibold text-gray-700 mb-4">Quick Actions</h3>
+                        <div class="space-y-3">
+                            <button id="quick-add-employee" class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition duration-200 flex items-center justify-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                                Add New Employee
+                            </button>
+                            <button id="quick-run-payroll" class="w-full bg-green-600 text-white py-3 px-4 rounded-lg hover:bg-green-700 transition duration-200 flex items-center justify-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                Run Monthly Payroll
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employees Page -->
+            <div id="page-employees" class="page hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800">Manage Employees</h2>
+                    <button id="add-employee-btn" class="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        Add Employee
+                    </button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3">Emp. Number</th>
+                                    <th scope="col" class="px-6 py-3">Full Name</th>
+                                    <th scope="col" class="px-6 py-3">Designation</th>
+                                    <th scope="col" class="px-6 py-3">Pay Frequency</th>
+                                    <th scope="col" class="px-6 py-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="employee-table-body">
+                            <!-- Rows will be injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payroll Page -->
+            <div id="page-payroll" class="page hidden">
+                <div class="flex justify-between items-center mb-6">
+                     <div class="flex items-center space-x-4">
+                        <h2 class="text-3xl font-bold text-gray-800">Payroll Processing</h2>
+                        <input type="month" id="payroll-month-selector" class="p-2 border rounded-md">
+                    </div>
+                    <button id="run-payroll-btn" class="bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition duration-200 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Run Payroll for <span id="current-month-year"></span>
+                    </button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3">Emp. Number</th>
+                                    <th class="px-4 py-3">Full Name</th>
+                                    <th class="px-4 py-3">Gross Salary</th>
+                                    <th class="px-4 py-3">Net Salary</th>
+                                    <th class="px-4 py-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="payroll-table-body">
+                            <!-- Payroll data will be injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leave Management Page -->
+            <div id="page-leaves" class="page hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Leave Management</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Record Leave</h3>
+                        <form id="add-leave-form" class="space-y-4">
+                            <div>
+                                <label for="leave-employee" class="block text-sm font-medium text-gray-700">Employee</label>
+                                <select id="leave-employee" class="mt-1 block w-full p-2 border rounded-md" required></select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label for="leave-date-from" class="block text-sm font-medium text-gray-700">From Date</label>
+                                    <input type="date" id="leave-date-from" class="mt-1 block w-full p-2 border rounded-md" required>
+                                </div>
+                                <div>
+                                    <label for="leave-date-to" class="block text-sm font-medium text-gray-700">To Date</label>
+                                    <input type="date" id="leave-date-to" class="mt-1 block w-full p-2 border rounded-md" required>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <input type="checkbox" id="leave-is-paid" class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+                                <label for="leave-is-paid" class="ml-2 block text-sm text-gray-900">Mark as Paid Leave</label>
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700">Add Leave</button>
+                        </form>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">This Month's Leave Records</h3>
+                        <ul id="leave-list" class="space-y-2 max-h-96 overflow-y-auto">
+                            <!-- Leave records will be injected here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documents Page -->
+             <div id="page-documents" class="page hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Document Generation Center</h2>
+                 <div class="bg-white p-6 rounded-lg shadow-md">
+                     <div class="mb-6">
+                         <label for="doc-employee-selector" class="block text-sm font-medium text-gray-700 mb-2">Select Employee to Generate Documents For</label>
+                         <select id="doc-employee-selector" class="w-full max-w-md p-2 border rounded-md"></select>
+                     </div>
+                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="document-buttons-container">
+                         <!-- Document buttons will be injected here -->
+                     </div>
+                 </div>
+            </div>
+
+            <!-- Salary Advances Page -->
+            <div id="page-advances" class="page hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Salary Advances</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">Issue Salary Advance</h3>
+                        <form id="add-advance-form" class="space-y-4">
+                            <div>
+                                <label for="advance-employee" class="block text-sm font-medium text-gray-700">Employee</label>
+                                <select id="advance-employee" class="mt-1 block w-full p-2 border rounded-md" required></select>
+                            </div>
+                            <div>
+                                <label for="advance-amount" class="block text-sm font-medium text-gray-700">Amount (LKR)</label>
+                                <input type="number" id="advance-amount" class="mt-1 block w-full p-2 border rounded-md" required min="1">
+                            </div>
+                            <div>
+                                <label for="advance-date" class="block text-sm font-medium text-gray-700">Date</label>
+                                <input type="date" id="advance-date" class="mt-1 block w-full p-2 border rounded-md" required>
+                            </div>
+                            <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700">Issue Advance</button>
+                        </form>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-lg font-semibold mb-4">This Month's Advance History</h3>
+                        <ul id="advance-list" class="space-y-2 max-h-96 overflow-y-auto">
+                            <!-- Advance records will be injected here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commissions Page -->
+            <div id="page-commissions" class="page hidden">
+                 <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-3xl font-bold text-gray-800">Commission Calculator</h2>
+                    <button id="calculate-commission-btn" class="bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700">Calculate & Save Commission</button>
+                </div>
+                <div id="commission-calculator-view">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <form id="commission-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="comm-month" class="block text-sm font-medium text-gray-700">Commission Month</label>
+                                    <input type="month" id="comm-month" class="mt-1 block w-full p-2 border rounded-md" required>
+                                </div>
+                                <div>
+                                    <label for="comm-employee" class="block text-sm font-medium text-gray-700">Select Employee</label>
+                                    <select id="comm-employee" class="mt-1 block w-full p-2 border rounded-md" required></select>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <h4 class="font-semibold text-lg border-b pb-2 mb-4">Sales & Collection Figures</h4>
+                            </div>
+
+                            <div>
+                                <label for="comm-total-sales" class="block text-sm font-medium text-gray-700">Total Sales (for Incentive)</label>
+                                <input type="number" step="0.01" id="comm-total-sales" class="mt-1 block w-full p-2 border rounded-md" required>
+                            </div>
+                             <div>
+                                <label for="comm-cash-sales" class="block text-sm font-medium text-gray-700">Cash Sales (This Month)</label>
+                                <input type="number" step="0.01" id="comm-cash-sales" class="mt-1 block w-full p-2 border rounded-md" value="0">
+                            </div>
+                            <div>
+                                <label for="comm-cheques-cashed" class="block text-sm font-medium text-gray-700">Cheques Cashed (This Month's Sales)</label>
+                                <input type="number" step="0.01" id="comm-cheques-cashed" class="mt-1 block w-full p-2 border rounded-md" value="0">
+                            </div>
+                             <div>
+                                <label for="comm-old-cash" class="block text-sm font-medium text-gray-700">Old Cash Payments Received</label>
+                                <input type="number" step="0.01" id="comm-old-cash" class="mt-1 block w-full p-2 border rounded-md" value="0">
+                            </div>
+                             <div>
+                                <label for="comm-old-cheques-cashed" class="block text-sm font-medium text-gray-700">Old Cheques Cashed</label>
+                                <input type="number" step="0.01" id="comm-old-cheques-cashed" class="mt-1 block w-full p-2 border rounded-md" value="0">
+                            </div>
+                             <div>
+                                <label for="comm-unrealized-cheques" class="block text-sm font-medium text-gray-700">Unrealized Cheques (This Month)</label>
+                                <input type="number" step="0.01" id="comm-unrealized-cheques" class="mt-1 block w-full p-2 border rounded-md" value="0">
+                            </div>
+                              <div>
+                                <label for="comm-uncollected-balances" class="block text-sm font-medium text-gray-700">Uncollected Balances (This Month)</label>
+                                <input type="number" step="0.01" id="comm-uncollected-balances" class="mt-1 block w-full p-2 border rounded-md" value="0">
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div id="page-reports" class="page hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Reports</h2>
+                <!-- Sales Reports Section -->
+                <div class="bg-white p-6 rounded-lg shadow-md mb-6">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-4">Sales Report</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <input type="month" id="sales-report-month" class="p-2 border rounded-md">
+                        <select id="sales-report-employee" class="p-2 border rounded-md"><option value="all">All Employees</option></select>
+                        <button id="generate-sales-report-btn" class="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700">Generate Report</button>
+                    </div>
+                    <canvas id="salesChart" class="mb-4"></canvas>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3">Employee</th>
+                                    <th class="px-4 py-3">Total Sales</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-report-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- Commission History Section -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-4">Commission History</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3">Month</th>
+                                    <th class="px-4 py-3">Employee</th>
+                                    <th class="px-4 py-3">Total Payout</th>
+                                    <th class="px-4 py-3">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="commission-history-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Settings Page -->
+            <div id="page-settings" class="page hidden">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Settings</h2>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-gray-700 mb-4">Manage Designations</h3>
+                    <form id="add-designation-form" class="flex items-center space-x-2 mb-4">
+                        <input type="text" id="designation-name" placeholder="New Designation Name" class="flex-grow p-2 border rounded-lg" required>
+                        <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700">Add</button>
+                    </form>
+                    <ul id="designation-list" class="space-y-2">
+                        <!-- Designations will be listed here -->
+                    </ul>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="add-employee-modal" class="modal-backdrop">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-3xl p-6 modal">
+            <h3 class="text-2xl font-semibold mb-4">Add New Employee</h3>
+            <form id="add-employee-form">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+                    <!-- Personal Details -->
+                    <div class="md:col-span-2 font-semibold text-lg border-b pb-2 mb-2">Personal Details</div>
+                    <div>
+                        <label for="fullName" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="fullName" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                    </div>
+                    <div>
+                        <label for="nic" class="block text-sm font-medium text-gray-700">NIC Number</label>
+                        <input type="text" id="nic" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                    </div>
+                    <div>
+                        <label for="birthday" class="block text-sm font-medium text-gray-700">Birthday</label>
+                        <input type="date" id="birthday" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                    </div>
+                     <div>
+                        <label for="maritalStatus" class="block text-sm font-medium text-gray-700">Marital Status</label>
+                        <select id="maritalStatus" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+                            <option>Single</option>
+                            <option>Married</option>
+                            <option>Divorced</option>
+                             <option>Widowed</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="address" class="block text-sm font-medium text-gray-700">Address</label>
+                        <textarea id="address" rows="2" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required></textarea>
+                    </div>
+                     <div>
+                        <label for="emergencyContactName" class="block text-sm font-medium text-gray-700">Emergency Contact Name</label>
+                        <input type="text" id="emergencyContactName" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+                    </div>
+                     <div>
+                        <label for="emergencyContactPhone" class="block text-sm font-medium text-gray-700">Emergency Contact Phone</label>
+                        <input type="tel" id="emergencyContactPhone" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+                    </div>
+
+                     <!-- Employment Details -->
+                     <div class="md:col-span-2 font-semibold text-lg border-b pb-2 mb-2 mt-4">Employment & Salary</div>
+                    <div>
+                        <label for="joiningDate" class="block text-sm font-medium text-gray-700">Joining Date</label>
+                        <input type="date" id="joiningDate" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                    </div>
+                    <div>
+                        <label for="designation" class="block text-sm font-medium text-gray-700">Designation</label>
+                        <select id="designation" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required></select>
+                    </div>
+                     <div>
+                        <label for="payFrequency" class="block text-sm font-medium text-gray-700">Pay Frequency</label>
+                        <select id="payFrequency" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                            <option value="monthly">Monthly</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="daily">Daily</option>
+                        </select>
+                    </div>
+                     <div>
+                        <label for="probationPeriod" class="block text-sm font-medium text-gray-700">Probation Period (Months)</label>
+                        <input type="number" id="probationPeriod" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="12" min="0">
+                    </div>
+                     <div>
+                        <label for="basicSalary" class="block text-sm font-medium text-gray-700">Basic Salary (LKR)</label>
+                        <input type="number" id="basicSalary" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required min="0">
+                    </div>
+                    <div>
+                        <label for="allowances" class="block text-sm font-medium text-gray-700">General Allowances (LKR)</label>
+                        <input type="number" id="allowances" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="0" min="0">
+                    </div>
+                     <div>
+                        <label for="foodAllowances" class="block text-sm font-medium text-gray-700">Food Allowances (LKR)</label>
+                        <input type="number" id="foodAllowances" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="0" min="0">
+                    </div>
+                     <div>
+                        <label for="vehicleAllowances" class="block text-sm font-medium text-gray-700">Vehicle Allowances (LKR)</label>
+                        <input type="number" id="vehicleAllowances" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="0" min="0">
+                    </div>
+                     <div>
+                        <label for="fuelAllowances" class="block text-sm font-medium text-gray-700">Fuel Allowances (LKR)</label>
+                        <input type="number" id="fuelAllowances" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="0" min="0">
+                    </div>
+                     <div>
+                        <label for="transportAllowances" class="block text-sm font-medium text-gray-700">Transport Allowances (LKR)</label>
+                        <input type="number" id="transportAllowances" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="0" min="0">
+                    </div>
+
+                    <!-- Bank Details -->
+                    <div class="md:col-span-2 font-semibold text-lg border-b pb-2 mb-2 mt-4">Bank Details</div>
+                     <div>
+                        <label for="bankName" class="block text-sm font-medium text-gray-700">Bank Name</label>
+                        <input type="text" id="bankName" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+                    </div>
+                     <div>
+                        <label for="bankBranch" class="block text-sm font-medium text-gray-700">Branch</label>
+                        <input type="text" id="bankBranch" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+                    </div>
+                     <div>
+                        <label for="bankAccount" class="block text-sm font-medium text-gray-700">Account Number</label>
+                        <input type="text" id="bankAccount" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+                    </div>
+                    
+                    <!-- Documents -->
+                    <div class="md:col-span-2 font-semibold text-lg border-b pb-2 mb-2 mt-4">Documents on File</div>
+                    <div class="flex items-start">
+                        <div class="flex items-center h-5">
+                            <input id="hasGramaNiladariCert" type="checkbox" class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded">
+                        </div>
+                        <div class="ml-3 text-sm">
+                            <label for="hasGramaNiladariCert" class="font-medium text-gray-700">Grama Niladari Certificate</label>
+                        </div>
+                    </div>
+                     <div class="flex items-start">
+                        <div class="flex items-center h-5">
+                            <input id="hasPoliceCert" type="checkbox" class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded">
+                        </div>
+                        <div class="ml-3 text-sm">
+                            <label for="hasPoliceCert" class="font-medium text-gray-700">Police Certificate</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button type="button" id="cancel-add-employee" class="bg-gray-200 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-300">Cancel</button>
+                    <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700">Save Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div id="edit-employee-modal" class="modal-backdrop">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-3xl p-6 modal">
+            <h3 class="text-2xl font-semibold mb-4">Edit Employee Details</h3>
+            <form id="edit-employee-form">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+                     <!-- Personal Details -->
+                    <div class="md:col-span-2 font-semibold text-lg border-b pb-2 mb-2">Personal Details</div>
+                    <div>
+                        <label for="editFullName" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="editFullName" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                    </div>
+                    <div>
+                        <label for="editNic" class="block text-sm font-medium text-gray-700">NIC Number</label>
+                        <input type="text" id="editNic" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                    </div>
+                     <div>
+                        <label for="editBirthday" class="block text-sm font-medium text-gray-700">Birthday</label>
+                        <input type="date" id="editBirthday" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                    </div>
+                      <div>
+                        <label for="editMaritalStatus" class="block text-sm font-medium text-gray-700">Marital Status</label>
+                        <select id="editMaritalStatus" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+                            <option>Single</option>
+                            <option>Married</option>
+                            <option>Divorced</option>
+                            <option>Widowed</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label for="editAddress" class="block text-sm font-medium text-gray-700">Address</label>
+                        <textarea id="editAddress" rows="2" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required></textarea>
+                    </div>
+                     <div>
+                        <label for="editEmergencyContactName" class="block text-sm font-medium text-gray-700">Emergency Contact Name</label>
+                        <input type="text" id="editEmergencyContactName" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+                    </div>
+                     <div>
+                        <label for="editEmergencyContactPhone" class="block text-sm font-medium text-gray-700">Emergency Contact Phone</label>
+                        <input type="tel" id="editEmergencyContactPhone" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+                    </div>
+
+
+                    <!-- Employment Details -->
+                     <div class="md:col-span-2 font-semibold text-lg border-b pb-2 mb-2 mt-4">Employment & Salary</div>
+                     <div>
+                        <label for="editJoiningDate" class="block text-sm font-medium text-gray-700">Joining Date</label>
+                        <input type="date" id="editJoiningDate" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                    </div>
+                    <div>
+                        <label for="editDesignation" class="block text-sm font-medium text-gray-700">Designation</label>
+                        <select id="editDesignation" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required></select>
+                    </div>
+                     <div>
+                        <label for="editPayFrequency" class="block text-sm font-medium text-gray-700">Pay Frequency</label>
+                        <select id="editPayFrequency" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required>
+                            <option value="monthly">Monthly</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="daily">Daily</option>
+                        </select>
+                    </div>
+                     <div>
+                        <label for="editProbationPeriod" class="block text-sm font-medium text-gray-700">Probation Period (Months)</label>
+                        <input type="number" id="editProbationPeriod" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="12" min="0">
+                    </div>
+                     <div>
+                        <label for="editBasicSalary" class="block text-sm font-medium text-gray-700">Basic Salary (LKR)</label>
+                        <input type="number" id="editBasicSalary" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" required min="0">
+                    </div>
+                    <div>
+                        <label for="editAllowances" class="block text-sm font-medium text-gray-700">General Allowances (LKR)</label>
+                        <input type="number" id="editAllowances" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="0" min="0">
+                    </div>
+                     <div>
+                        <label for="editFoodAllowances" class="block text-sm font-medium text-gray-700">Food Allowances (LKR)</label>
+                        <input type="number" id="editFoodAllowances" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="0" min="0">
+                    </div>
+                     <div>
+                        <label for="editVehicleAllowances" class="block text-sm font-medium text-gray-700">Vehicle Allowances (LKR)</label>
+                        <input type="number" id="editVehicleAllowances" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="0" min="0">
+                    </div>
+                     <div>
+                        <label for="editFuelAllowances" class="block text-sm font-medium text-gray-700">Fuel Allowances (LKR)</label>
+                        <input type="number" id="editFuelAllowances" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="0" min="0">
+                    </div>
+                     <div>
+                        <label for="editTransportAllowances" class="block text-sm font-medium text-gray-700">Transport Allowances (LKR)</label>
+                        <input type="number" id="editTransportAllowances" class="mt-1 block w-full p-2 border border-gray-300 rounded-md" value="0" min="0">
+                    </div>
+
+                    <!-- Bank Details -->
+                    <div class="md:col-span-2 font-semibold text-lg border-b pb-2 mb-2 mt-4">Bank Details</div>
+                     <div>
+                        <label for="editBankName" class="block text-sm font-medium text-gray-700">Bank Name</label>
+                        <input type="text" id="editBankName" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+                    </div>
+                     <div>
+                        <label for="editBankBranch" class="block text-sm font-medium text-gray-700">Branch</label>
+                        <input type="text" id="editBankBranch" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+                    </div>
+                     <div>
+                        <label for="editBankAccount" class="block text-sm font-medium text-gray-700">Account Number</label>
+                        <input type="text" id="editBankAccount" class="mt-1 block w-full p-2 border border-gray-300 rounded-md">
+                    </div>
+                    
+                    <!-- Documents -->
+                    <div class="md:col-span-2 font-semibold text-lg border-b pb-2 mb-2 mt-4">Documents on File</div>
+                    <div class="flex items-start">
+                        <div class="flex items-center h-5">
+                            <input id="editHasGramaNiladariCert" type="checkbox" class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded">
+                        </div>
+                        <div class="ml-3 text-sm">
+                            <label for="editHasGramaNiladariCert" class="font-medium text-gray-700">Grama Niladari Certificate</label>
+                        </div>
+                    </div>
+                     <div class="flex items-start">
+                        <div class="flex items-center h-5">
+                            <input id="editHasPoliceCert" type="checkbox" class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded">
+                        </div>
+                        <div class="ml-3 text-sm">
+                            <label for="editHasPoliceCert" class="font-medium text-gray-700">Police Certificate</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button type="button" id="cancel-edit-employee" class="bg-gray-200 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-300">Cancel</button>
+                    <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="edit-leave-modal" class="modal-backdrop">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-lg p-6 modal">
+            <h3 class="text-2xl font-semibold mb-4">Edit Leave Record</h3>
+            <form id="edit-leave-form">
+                <div>
+                    <label for="edit-leave-date" class="block text-sm font-medium text-gray-700">Date</label>
+                    <input type="date" id="edit-leave-date" class="mt-1 block w-full p-2 border rounded-md" required>
+                </div>
+                <div class="flex items-center mt-4">
+                    <input type="checkbox" id="edit-leave-is-paid" class="h-4 w-4 text-blue-600 border-gray-300 rounded">
+                    <label for="edit-leave-is-paid" class="ml-2 block text-sm text-gray-900">Mark as Paid Leave</label>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button type="button" id="cancel-edit-leave" class="bg-gray-200 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-300">Cancel</button>
+                    <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+     <div id="edit-advance-modal" class="modal-backdrop">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-lg p-6 modal">
+            <h3 class="text-2xl font-semibold mb-4">Edit Salary Advance</h3>
+            <form id="edit-advance-form">
+                <div>
+                    <label for="edit-advance-amount" class="block text-sm font-medium text-gray-700">Amount (LKR)</label>
+                    <input type="number" id="edit-advance-amount" class="mt-1 block w-full p-2 border rounded-md" required min="1">
+                </div>
+                <div class="mt-4">
+                    <label for="edit-advance-date" class="block text-sm font-medium text-gray-700">Date</label>
+                    <input type="date" id="edit-advance-date" class="mt-1 block w-full p-2 border rounded-md" required>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button type="button" id="cancel-edit-advance" class="bg-gray-200 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-300">Cancel</button>
+                    <button type="submit" class="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="payslip-modal" class="modal-backdrop">
+        <div id="payslip-content-wrapper" class="bg-white rounded-lg shadow-xl w-full max-w-2xl p-8 modal"></div>
+    </div>
+    <div id="commission-report-modal" class="modal-backdrop">
+        <div id="commission-report-content" class="bg-white rounded-lg shadow-xl w-full max-w-2xl p-8 modal"></div>
+    </div>
+    <div id="document-preview-modal" class="modal-backdrop">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-4xl p-2 modal">
+            <div id="document-content" class="p-8"></div>
+             <div class="p-4 bg-gray-100 text-right">
+                 <button type="button" class="bg-gray-200 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-300 close-modal-btn">Close</button>
+                <button id="download-doc-btn" class="bg-blue-600 text-white py-2 px-6 rounded-lg hover:bg-blue-700">Download as Word</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, setDoc, deleteDoc, onSnapshot, query, updateDoc, where, getCountFromServer } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyD6ZnAHY5grYiXYsTpj5fgTn33u5PILgsM",
+            authDomain: "employee-management-b7b94.firebaseapp.com",
+            projectId: "employee-management-b7b94",
+            storageBucket: "employee-management-b7b94.appspot.com",
+            messagingSenderId: "857768107207",
+            appId: "1:857768107207:web:5bde67aa3e2ae86fefb2e2"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // --- DOM Elements for Login ---
+        const loginScreen = document.getElementById('login-screen');
+        const mainContent = document.getElementById('main-content');
+        const loginForm = document.getElementById('login-form');
+        const passwordInput = document.getElementById('password');
+        const loginError = document.getElementById('login-error');
+
+        // Flag to ensure the app is only initialized once
+        let appInitialized = false;
+
+        // This function will run the entire application logic after successful login.
+        const runApp = () => {
+            if (appInitialized) return; // Prevent re-initialization
+            appInitialized = true;
+
+            // --- GLOBAL STATE ---
+            let employees = [];
+            let designations = [];
+            let payrollHistory = {};
+            let leaveRecords = [];
+            let commissionHistory = [];
+            let advanceHistory = [];
+
+            // --- DOM ELEMENTS ---
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('.sidebar-link');
+            const addEmployeeModal = document.getElementById('add-employee-modal');
+            const editEmployeeModal = document.getElementById('edit-employee-modal');
+            const editLeaveModal = document.getElementById('edit-leave-modal');
+            const editAdvanceModal = document.getElementById('edit-advance-modal');
+            const payslipModal = document.getElementById('payslip-modal');
+            const commissionReportModal = document.getElementById('commission-report-modal');
+            const documentPreviewModal = document.getElementById('document-preview-modal');
+            const docEmployeeSelector = document.getElementById('doc-employee-selector');
+            const documentButtonsContainer = document.getElementById('document-buttons-container');
+
+             // --- UTILITY FUNCTIONS ---
+            const formatCurrency = (amount) => `LKR ${parseFloat(amount || 0).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,')}`;
+            const getMonthYearKey = (date = new Date()) => date.toLocaleString('default', { month: 'long', year: 'numeric' });
+            const getMonthYearFromInput = (monthString) => {
+                if (!monthString) return getMonthYearKey();
+                const [year, month] = monthString.split('-');
+                return new Date(year, month - 1).toLocaleString('default', { month: 'long', year: 'numeric' });
+            };
+            const today = () => new Date().toLocaleDateString('en-CA');
+
+            // --- NAVIGATION ---
+            const switchPage = (pageId) => {
+                pages.forEach(page => page.classList.add('hidden'));
+                document.getElementById(`page-${pageId}`).classList.remove('hidden');
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.id === `nav-${pageId}`) link.classList.add('active');
+                });
+            };
+            navLinks.forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); switchPage(e.currentTarget.id.split('-')[1]); }));
+
+            // --- MODAL HANDLING ---
+            const openModal = (modal) => modal.style.display = 'flex';
+            const closeModal = (modal) => modal.style.display = 'none';
+            document.getElementById('add-employee-btn').addEventListener('click', () => openModal(addEmployeeModal));
+            document.getElementById('quick-add-employee').addEventListener('click', () => { switchPage('employees'); openModal(addEmployeeModal); });
+            document.getElementById('cancel-add-employee').addEventListener('click', () => closeModal(addEmployeeModal));
+            document.getElementById('cancel-edit-employee').addEventListener('click', () => closeModal(editEmployeeModal));
+            document.getElementById('cancel-edit-leave').addEventListener('click', () => closeModal(editLeaveModal));
+            document.getElementById('cancel-edit-advance').addEventListener('click', () => closeModal(editAdvanceModal));
+
+            [addEmployeeModal, editEmployeeModal, editLeaveModal, editAdvanceModal, payslipModal, commissionReportModal, documentPreviewModal].forEach(modal => {
+                modal.addEventListener('click', (e) => { if (e.target === modal || e.target.classList.contains('close-modal-btn')) closeModal(modal); });
+            });
+
+            // --- PAYROLL CALCULATIONS ---
+            const calculatePayroll = (employee, leavesForMonth, advancesForMonth) => {
+                const basicSalary = parseFloat(employee.basicSalary) || 0;
+                const allowances = parseFloat(employee.allowances) || 0;
+                const foodAllowances = parseFloat(employee.foodAllowances) || 0;
+                const vehicleAllowances = parseFloat(employee.vehicleAllowances) || 0;
+                const fuelAllowances = parseFloat(employee.fuelAllowances) || 0;
+                const transportAllowances = parseFloat(employee.transportAllowances) || 0;
+
+                const totalEarnings = basicSalary + allowances + foodAllowances + vehicleAllowances + fuelAllowances + transportAllowances;
+                
+                const noPayLeaves = leavesForMonth.filter(l => l.empId === employee.id && !l.isPaid);
+                const noPayDays = noPayLeaves.length;
+                const dailyRate = totalEarnings / 30; 
+                const leaveDeduction = noPayDays * dailyRate;
+
+                let grossSalary = totalEarnings - leaveDeduction;
+
+                const advanceDeduction = advancesForMonth.filter(a => a.empId === employee.id).reduce((sum, a) => sum + a.amount, 0);
+
+                const epfEmployee = grossSalary * 0.08;
+                const epfEmployer = grossSalary * 0.12;
+                const etfEmployer = grossSalary * 0.03;
+                const annualGross = grossSalary * 12;
+                let tax = 0;
+                const taxFreeAllowance = 1200000;
+                if (annualGross > taxFreeAllowance) {
+                    const taxableIncome = annualGross - taxFreeAllowance;
+                    let remainingTaxable = taxableIncome;
+                    const brackets = [{ limit: 500000, rate: 0.06 }, { limit: 500000, rate: 0.12 }, { limit: 500000, rate: 0.18 }, { limit: 500000, rate: 0.24 }, { limit: 500000, rate: 0.30 }, { limit: Infinity, rate: 0.36 }];
+                    for (const bracket of brackets) {
+                        if (remainingTaxable <= 0) break;
+                        const taxableAtThisBracket = Math.min(remainingTaxable, bracket.limit);
+                        tax += taxableAtThisBracket * bracket.rate;
+                        remainingTaxable -= taxableAtThisBracket;
+                    }
+                }
+                const monthlyPAYE = tax / 12;
+                const totalDeductions = epfEmployee + monthlyPAYE + advanceDeduction;
+                const netSalary = grossSalary - totalDeductions;
+                return { 
+                    empId: employee.id, 
+                    fullName: employee.fullName, 
+                    grossSalary, 
+                    netSalary, 
+                    noPayDays, 
+                    leaveDeduction,
+                    advanceDeduction, 
+                    basicSalary, 
+                    allowances, 
+                    foodAllowances, 
+                    vehicleAllowances, 
+                    fuelAllowances, 
+                    transportAllowances, 
+                    epfEmployee, 
+                    epfEmployer, 
+                    etfEmployer, 
+                    payeTax: monthlyPAYE, 
+                    totalDeductions 
+                };
+            };
+            
+            // --- EMPLOYEE MANAGEMENT ---
+            const renderEmployees = () => {
+                const tableBody = document.getElementById('employee-table-body');
+                const selects = ['#leave-employee', '#comm-employee', '#sales-report-employee', '#advance-employee', '#doc-employee-selector'];
+                tableBody.innerHTML = '';
+                selects.forEach(s => {
+                    const el = document.querySelector(s);
+                    const firstOptionHTML = el.querySelector('option') ? el.querySelector('option').outerHTML : '<option value="">-- Select Employee --</option>';
+                    el.innerHTML = firstOptionHTML;
+                });
+                
+                employees.forEach(emp => {
+                    tableBody.innerHTML += `<tr class="bg-white border-b hover:bg-gray-50"><td class="px-6 py-4 font-medium text-gray-900">${emp.empNo}</td><td class="px-6 py-4">${emp.fullName}</td><td class="px-6 py-4">${emp.designation}</td><td class="px-6 py-4 capitalize">${emp.payFrequency}</td><td class="px-6 py-4"><button class="text-blue-600 hover:text-blue-900 mr-4" onclick="editEmployee('${emp.id}')">Edit</button><button class="text-red-600 hover:text-red-900" onclick="deleteEmployee('${emp.id}')">Delete</button></td></tr>`;
+                    const option = `<option value="${emp.id}">${emp.fullName} (${emp.empNo})</option>`;
+                    selects.forEach(s => document.querySelector(s).innerHTML += option);
+                });
+            };
+
+            document.getElementById('add-employee-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const coll = collection(db, "employees");
+                const snapshot = await getCountFromServer(coll);
+                const empCount = snapshot.data().count;
+
+                const newEmployee = {
+                    empNo: `SHPL-${String(empCount + 1).padStart(4, '0')}`,
+                    fullName: document.getElementById('fullName').value,
+                    nic: document.getElementById('nic').value,
+                    joiningDate: document.getElementById('joiningDate').value,
+                    birthday: document.getElementById('birthday').value,
+                    address: document.getElementById('address').value,
+                    maritalStatus: document.getElementById('maritalStatus').value,
+                    emergencyContactName: document.getElementById('emergencyContactName').value,
+                    emergencyContactPhone: document.getElementById('emergencyContactPhone').value,
+                    bankName: document.getElementById('bankName').value,
+                    bankBranch: document.getElementById('bankBranch').value,
+                    bankAccount: document.getElementById('bankAccount').value,
+                    designation: document.getElementById('designation').value,
+                    payFrequency: document.getElementById('payFrequency').value,
+                    basicSalary: parseFloat(document.getElementById('basicSalary').value),
+                    probationPeriod: parseInt(document.getElementById('probationPeriod').value),
+                    allowances: parseFloat(document.getElementById('allowances').value),
+                    foodAllowances: parseFloat(document.getElementById('foodAllowances').value),
+                    vehicleAllowances: parseFloat(document.getElementById('vehicleAllowances').value),
+                    fuelAllowances: parseFloat(document.getElementById('fuelAllowances').value),
+                    transportAllowances: parseFloat(document.getElementById('transportAllowances').value),
+                    hasGramaNiladariCert: document.getElementById('hasGramaNiladariCert').checked,
+                    hasPoliceCert: document.getElementById('hasPoliceCert').checked,
+                };
+                
+                try {
+                    await addDoc(collection(db, "employees"), newEmployee);
+                    closeModal(addEmployeeModal);
+                    e.target.reset();
+                } catch (error) {
+                    console.error("Error adding employee: ", error);
+                    alert("Failed to add employee.");
+                }
+            });
+
+            window.editEmployee = (empId) => {
+                const emp = employees.find(e => e.id === empId);
+                if (!emp) { alert("Employee not found!"); return; }
+
+                const form = document.getElementById('edit-employee-form');
+                form.dataset.id = empId;
+
+                document.getElementById('editFullName').value = emp.fullName || '';
+                document.getElementById('editNic').value = emp.nic || '';
+                document.getElementById('editJoiningDate').value = emp.joiningDate || '';
+                document.getElementById('editBirthday').value = emp.birthday || '';
+                document.getElementById('editAddress').value = emp.address || '';
+                document.getElementById('editMaritalStatus').value = emp.maritalStatus || 'Single';
+                document.getElementById('editEmergencyContactName').value = emp.emergencyContactName || '';
+                document.getElementById('editEmergencyContactPhone').value = emp.emergencyContactPhone || '';
+                document.getElementById('editBankName').value = emp.bankName || '';
+                document.getElementById('editBankBranch').value = emp.bankBranch || '';
+                document.getElementById('editBankAccount').value = emp.bankAccount || '';
+                document.getElementById('editDesignation').value = emp.designation || '';
+                document.getElementById('editPayFrequency').value = emp.payFrequency || 'monthly';
+                document.getElementById('editBasicSalary').value = emp.basicSalary || 0;
+                document.getElementById('editProbationPeriod').value = emp.probationPeriod || 12;
+                document.getElementById('editAllowances').value = emp.allowances || 0;
+                document.getElementById('editFoodAllowances').value = emp.foodAllowances || 0;
+                document.getElementById('editVehicleAllowances').value = emp.vehicleAllowances || 0;
+                document.getElementById('editFuelAllowances').value = emp.fuelAllowances || 0;
+                document.getElementById('editTransportAllowances').value = emp.transportAllowances || 0;
+                document.getElementById('editHasGramaNiladariCert').checked = emp.hasGramaNiladariCert || false;
+                document.getElementById('editHasPoliceCert').checked = emp.hasPoliceCert || false;
+                
+                openModal(editEmployeeModal);
+            };
+            
+            document.getElementById('edit-employee-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const empId = e.target.dataset.id;
+                if (!empId) { alert("Could not find employee ID to update."); return; }
+
+                const updatedEmployeeData = {
+                    fullName: document.getElementById('editFullName').value,
+                    nic: document.getElementById('editNic').value,
+                    joiningDate: document.getElementById('editJoiningDate').value,
+                    birthday: document.getElementById('editBirthday').value,
+                    address: document.getElementById('editAddress').value,
+                    maritalStatus: document.getElementById('editMaritalStatus').value,
+                    emergencyContactName: document.getElementById('editEmergencyContactName').value,
+                    emergencyContactPhone: document.getElementById('editEmergencyContactPhone').value,
+                    bankName: document.getElementById('editBankName').value,
+                    bankBranch: document.getElementById('editBankBranch').value,
+                    bankAccount: document.getElementById('editBankAccount').value,
+                    designation: document.getElementById('editDesignation').value,
+                    payFrequency: document.getElementById('editPayFrequency').value,
+                    basicSalary: parseFloat(document.getElementById('editBasicSalary').value),
+                    probationPeriod: parseInt(document.getElementById('editProbationPeriod').value),
+                    allowances: parseFloat(document.getElementById('editAllowances').value),
+                    foodAllowances: parseFloat(document.getElementById('editFoodAllowances').value),
+                    vehicleAllowances: parseFloat(document.getElementById('editVehicleAllowances').value),
+                    fuelAllowances: parseFloat(document.getElementById('editFuelAllowances').value),
+                    transportAllowances: parseFloat(document.getElementById('editTransportAllowances').value),
+                    hasGramaNiladariCert: document.getElementById('editHasGramaNiladariCert').checked,
+                    hasPoliceCert: document.getElementById('editHasPoliceCert').checked,
+                };
+
+                try {
+                    const empDocRef = doc(db, "employees", empId);
+                    await updateDoc(empDocRef, updatedEmployeeData);
+                    closeModal(editEmployeeModal);
+                    alert('Employee details updated successfully!');
+                } catch (error) {
+                    console.error("Error updating employee: ", error);
+                    alert("Failed to update employee details.");
+                }
+            });
+            
+            window.deleteEmployee = async (docId) => {
+                if (confirm('Are you sure you want to delete this employee?')) {
+                    try {
+                        await deleteDoc(doc(db, "employees", docId));
+                    } catch (error) {
+                        console.error("Error deleting employee: ", error);
+                        alert("Failed to delete employee.");
+                    }
+                }
+            };
+
+            // --- LEAVE MANAGEMENT ---
+            const renderLeaves = () => {
+                const list = document.getElementById('leave-list');
+                list.innerHTML = '';
+                const monthKey = getMonthYearKey();
+                const monthLeaves = leaveRecords.filter(l => l.monthKey === monthKey);
+                if(monthLeaves.length === 0) {
+                    list.innerHTML = `<li class="text-center text-gray-500 py-4">No leave records for this month.</li>`;
+                    return;
+                }
+                monthLeaves.forEach(leave => {
+                    const emp = employees.find(e => e.id === leave.empId);
+                    list.innerHTML += `<li class="flex justify-between items-center p-2 bg-gray-50 rounded text-sm"><span><strong>${emp ? emp.fullName : 'Unknown'}</strong> on ${leave.date}</span><div class="flex items-center space-x-3"><span class="${leave.isPaid ? 'text-green-600 font-semibold' : 'text-red-600 font-semibold'}">${leave.isPaid ? 'Paid' : 'No Pay'}</span><button onclick="editLeave('${leave.id}')" class="text-blue-600 hover:text-blue-800 text-xs">Edit</button><button onclick="deleteLeave('${leave.id}')" class="text-red-600 hover:text-red-800 text-xs">Del</button></div></li>`;
+                });
+            };
+
+            document.getElementById('add-leave-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const fromDate = new Date(document.getElementById('leave-date-from').value);
+                const toDate = new Date(document.getElementById('leave-date-to').value);
+
+                if (toDate < fromDate) {
+                    alert("'To Date' cannot be before 'From Date'.");
+                    return;
+                }
+
+                const employeeId = document.getElementById('leave-employee').value;
+                const isPaid = document.getElementById('leave-is-paid').checked;
+
+                const promises = [];
+                for (let d = new Date(fromDate); d <= toDate; d.setDate(d.getDate() + 1)) {
+                    const newLeave = {
+                        empId: employeeId,
+                        date: new Date(d).toISOString().split('T')[0],
+                        isPaid: isPaid,
+                        monthKey: getMonthYearKey(new Date(d))
+                    };
+                    promises.push(addDoc(collection(db, "leaves"), newLeave));
+                }
+
+                try {
+                    await Promise.all(promises);
+                    e.target.reset();
+                    alert(`Leave for ${promises.length} day(s) recorded successfully.`);
+                } catch (error) {
+                    console.error("Error adding leave range: ", error);
+                    alert("Failed to add leave records.");
+                }
+            });
+
+            window.editLeave = (leaveId) => {
+                const leave = leaveRecords.find(l => l.id === leaveId);
+                if(!leave) return;
+                const form = document.getElementById('edit-leave-form');
+                form.dataset.id = leaveId;
+                document.getElementById('edit-leave-date').value = leave.date;
+                document.getElementById('edit-leave-is-paid').checked = leave.isPaid;
+                openModal(editLeaveModal);
+            };
+
+            document.getElementById('edit-leave-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const leaveId = e.target.dataset.id;
+                const updatedData = {
+                    date: document.getElementById('edit-leave-date').value,
+                    isPaid: document.getElementById('edit-leave-is-paid').checked,
+                };
+                updatedData.monthKey = getMonthYearKey(new Date(updatedData.date));
+
+                try {
+                    await updateDoc(doc(db, "leaves", leaveId), updatedData);
+                    closeModal(editLeaveModal);
+                } catch (error) {
+                    console.error("Error updating leave:", error);
+                }
+            });
+
+            window.deleteLeave = async (leaveId) => { if(confirm('Delete this leave record?')) await deleteDoc(doc(db, "leaves", leaveId)); };
+
+            // --- ADVANCE MANAGEMENT ---
+            const renderAdvances = () => {
+                const list = document.getElementById('advance-list');
+                list.innerHTML = '';
+                const monthKey = getMonthYearKey();
+                const monthAdvances = advanceHistory.filter(a => a.monthKey === monthKey);
+                if(monthAdvances.length === 0) {
+                    list.innerHTML = `<li class="text-center text-gray-500 py-4">No advances issued this month.</li>`;
+                    return;
+                }
+                monthAdvances.forEach(advance => {
+                    const emp = employees.find(e => e.id === advance.empId);
+                    list.innerHTML += `<li class="flex justify-between items-center p-2 bg-gray-50 rounded text-sm"><span><strong>${emp ? emp.fullName : 'Unknown'}</strong> on ${advance.date}</span><div class="flex items-center space-x-3"><span class="font-bold">${formatCurrency(advance.amount)}</span><button onclick="editAdvance('${advance.id}')" class="text-blue-600 hover:text-blue-800 text-xs">Edit</button><button onclick="deleteAdvance('${advance.id}')" class="text-red-600 hover:text-red-800 text-xs">Del</button></div></li>`;
+                });
+            };
+
+            document.getElementById('add-advance-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const newAdvance = {
+                    empId: document.getElementById('advance-employee').value,
+                    amount: parseFloat(document.getElementById('advance-amount').value),
+                    date: document.getElementById('advance-date').value,
+                    monthKey: getMonthYearKey(new Date(document.getElementById('advance-date').value))
+                };
+                try {
+                    await addDoc(collection(db, "advances"), newAdvance);
+                    e.target.reset();
+                } catch (error) {
+                    console.error("Error issuing advance: ", error);
+                    alert("Failed to issue salary advance.");
+                }
+            });
+
+            window.editAdvance = (advanceId) => {
+                const advance = advanceHistory.find(a => a.id === advanceId);
+                if(!advance) return;
+                const form = document.getElementById('edit-advance-form');
+                form.dataset.id = advanceId;
+                document.getElementById('edit-advance-amount').value = advance.amount;
+                document.getElementById('edit-advance-date').value = advance.date;
+                openModal(editAdvanceModal);
+            };
+
+            document.getElementById('edit-advance-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const advanceId = e.target.dataset.id;
+                const updatedData = {
+                    amount: parseFloat(document.getElementById('edit-advance-amount').value),
+                    date: document.getElementById('edit-advance-date').value,
+                };
+                updatedData.monthKey = getMonthYearKey(new Date(updatedData.date));
+
+                try {
+                    await updateDoc(doc(db, "advances", advanceId), updatedData);
+                    closeModal(editAdvanceModal);
+                } catch (error) {
+                    console.error("Error updating advance:", error);
+                }
+            });
+
+            window.deleteAdvance = async (advanceId) => { if(confirm('Delete this salary advance?')) await deleteDoc(doc(db, "advances", advanceId)); };
+
+
+            // --- SETTINGS / DESIGNATIONS ---
+            const renderDesignations = () => {
+                const list = document.getElementById('designation-list');
+                const selects = document.querySelectorAll('#designation, #editDesignation');
+                list.innerHTML = '';
+                selects.forEach(s => s.innerHTML = '');
+                designations.forEach(d => {
+                    list.innerHTML += `<li class="flex justify-between items-center p-2 bg-gray-100 rounded-lg"><span>${d.name}</span><button class="text-red-500 hover:text-red-700" onclick="deleteDesignation('${d.id}')">Remove</button></li>`;
+                    selects.forEach(s => s.innerHTML += `<option value="${d.name}">${d.name}</option>`);
+                });
+            };
+            document.getElementById('add-designation-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const newDesignation = { name: document.getElementById('designation-name').value.trim() };
+                if (newDesignation.name) {
+                    try {
+                        await addDoc(collection(db, "designations"), newDesignation);
+                        e.target.reset();
+                    } catch (error) {
+                        console.error("Error adding designation: ", error);
+                    }
+                }
+            });
+            window.deleteDesignation = async (docId) => { await deleteDoc(doc(db, "designations", docId)); };
+
+            // --- PAYROLL MANAGEMENT ---
+            const renderPayroll = () => {
+                const tableBody = document.getElementById('payroll-table-body');
+                const selectedMonth = document.getElementById('payroll-month-selector').value;
+                const monthKey = getMonthYearFromInput(selectedMonth);
+
+                document.getElementById('current-month-year').textContent = monthKey;
+                tableBody.innerHTML = '';
+                const currentPayroll = payrollHistory[monthKey] || [];
+                if (currentPayroll.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-4">Payroll has not been run for ${monthKey}.</td></tr>`;
+                    return;
+                }
+                currentPayroll.forEach(p => {
+                    const emp = employees.find(e => e.id === p.empId);
+                    tableBody.innerHTML += `<tr class="bg-white border-b hover:bg-gray-50"><td class="px-4 py-2">${emp ? emp.empNo : 'N/A'}</td><td class="px-4 py-2">${p.fullName}</td><td class="px-4 py-2">${formatCurrency(p.grossSalary)}</td><td class="px-4 py-2 font-bold text-green-600">${formatCurrency(p.netSalary)}</td><td class="px-4 py-2"><button class="text-blue-600 hover:text-blue-900" onclick="viewPayslip('${p.empId}')">View Slip</button></td></tr>`;
+                });
+            };
+            
+            const runPayroll = async () => {
+                const selectedMonth = document.getElementById('payroll-month-selector').value;
+                const monthKey = getMonthYearFromInput(selectedMonth);
+                
+                if (payrollHistory[monthKey] && payrollHistory[monthKey].length > 0 && !confirm(`Payroll for ${monthKey} already exists. Overwrite?`)) return;
+                
+                const leavesForMonth = leaveRecords.filter(l => l.monthKey === monthKey);
+                const advancesForMonth = advanceHistory.filter(a => a.monthKey === monthKey);
+                const payrollData = employees.map(emp => calculatePayroll(emp, leavesForMonth, advancesForMonth));
+                
+                try {
+                    for (const record of payrollData) {
+                        const docRef = doc(db, "payroll", `${record.empId}_${monthKey.replace(/\s/g, '_')}`);
+                        await setDoc(docRef, { ...record, monthKey });
+                    }
+                    alert(`Payroll for ${monthKey} has been processed and saved.`);
+                } catch (error) {
+                    console.error("Error running payroll: ", error);
+                    alert("An error occurred while running payroll.");
+                }
+            };
+            document.getElementById('run-payroll-btn').addEventListener('click', runPayroll);
+            document.getElementById('quick-run-payroll').addEventListener('click', () => {
+                document.getElementById('payroll-month-selector').value = new Date().toISOString().slice(0,7);
+                switchPage('payroll');
+                runPayroll();
+            });
+            document.getElementById('payroll-month-selector').addEventListener('change', renderPayroll);
+
+            window.viewPayslip = (empId) => {
+                const selectedMonth = document.getElementById('payroll-month-selector').value;
+                const monthKey = getMonthYearFromInput(selectedMonth);
+                const p = payrollHistory[monthKey]?.find(p => p.empId === empId);
+                const e = employees.find(e => e.id === empId);
+                if (!p || !e) { alert('Data not found for the selected month.'); return; }
+                
+                const totalAllowances = (p.allowances || 0) + (p.foodAllowances || 0) + (p.vehicleAllowances || 0) + (p.fuelAllowances || 0) + (p.transportAllowances || 0);
+                const totalEarningsBeforeDeduction = p.basicSalary + totalAllowances;
+
+                const payslipContentWrapper = document.getElementById('payslip-content-wrapper');
+                payslipContentWrapper.innerHTML = `
+                    <div id="payslip-to-print">
+                        <div class="border-b-2 pb-4 mb-4 flex justify-between items-start">
+                            <h2 class="text-3xl font-bold text-blue-900">Signature Holdings (PVT) Ltd</h2>
+                            <button class="text-gray-500 hover:text-gray-800 no-print close-modal-btn">&times;</button>
+                        </div>
+                        <p class="text-gray-500 mb-4">Payslip for ${monthKey}</p>
+                        <div class="grid grid-cols-2 gap-x-8 gap-y-2 mb-6">
+                            <div><strong>ID:</strong> ${e.empNo}</div>
+                            <div><strong>Name:</strong> ${e.fullName}</div>
+                            <div><strong>Designation:</strong> ${e.designation}</div>
+                            <div><strong>Joining Date:</strong> ${e.joiningDate}</div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="col-span-2 text-lg font-semibold border-b mb-2 pb-1">Earnings</h4>
+                                <div class="flex justify-between py-1"><span>Basic Salary</span><span>${formatCurrency(p.basicSalary)}</span></div>
+                                <div class="flex justify-between py-1"><span>Total Allowances</span><span>${formatCurrency(totalAllowances)}</span></div>
+                                <div class="flex justify-between py-1 border-t mt-1 pt-1 font-semibold"><span>Total Earnings</span><span>${formatCurrency(totalEarningsBeforeDeduction)}</span></div>
+                                ${p.noPayDays > 0 ? `<div class="flex justify-between py-1 text-red-600"><span>No-Pay Deduction (${p.noPayDays} days)</span><span>-${formatCurrency(p.leaveDeduction)}</span></div>` : ''}
+                                <div class="flex justify-between py-1 border-t mt-1 pt-1 font-bold"><span >Gross Salary (Taxable)</span><span id="gross-salary-display">${formatCurrency(p.grossSalary)}</span></div>
+                            </div>
+                            <div>
+                                <h4 class="col-span-2 text-lg font-semibold border-b mb-2 pb-1">Deductions</h4>
+                                <div class="flex justify-between items-center py-1"><span>EPF (8%)</span><input type="number" id="epf-edit" class="w-24 text-right border rounded px-1" value="${p.epfEmployee.toFixed(2)}"></div>
+                                <div class="flex justify-between items-center py-1"><span>PAYE Tax</span><input type="number" id="paye-edit" class="w-24 text-right border rounded px-1" value="${p.payeTax.toFixed(2)}"></div>
+                                ${p.advanceDeduction > 0 ? `<div class="flex justify-between py-1 text-red-600"><span>Salary Advance</span><span>-${formatCurrency(p.advanceDeduction)}</span></div>` : ''}
+                                <div id="other-deductions-list"></div>
+                                <div class="flex justify-between items-center py-1 space-x-2">
+                                    <input type="text" id="new-deduction-name" placeholder="Deduction Name" class="flex-grow border rounded px-1 text-sm">
+                                    <input type="number" id="new-deduction-amount" placeholder="Amount" class="w-24 border rounded px-1 text-sm">
+                                    <button type="button" id="add-deduction-btn" class="bg-blue-500 text-white rounded px-2 py-1 text-xs">+</button>
+                                </div>
+                                <div class="flex justify-between py-1 border-t mt-1 pt-1 font-bold"><span>Total Deductions</span><span id="total-deductions-display">-${formatCurrency(p.totalDeductions)}</span></div>
+                            </div>
+                        </div>
+                        <div class="mt-6 border-t-2 pt-4">
+                            <div class="flex justify-between text-xl font-bold bg-gray-100 p-3 rounded-lg"><span>Net Salary</span><span id="net-salary-display">${formatCurrency(p.netSalary)}</span></div>
+                        </div>
+                        <div class="mt-6 border-t pt-4 text-sm text-gray-600">
+                            <h4 class="text-md font-semibold mb-2">Employer Contributions</h4>
+                            <div class="flex justify-between py-1"><span>EPF (12%)</span><span>${formatCurrency(p.epfEmployer)}</span></div>
+                            <div class="flex justify-between py-1"><span>ETF (3%)</span><span>${formatCurrency(p.etfEmployer)}</span></div>
+                        </div>
+                    </div>
+                    <div class="mt-8 text-center no-print flex justify-center space-x-4">
+                        <button id="save-payslip-btn" class="bg-green-600 text-white py-2 px-6 rounded-lg hover:bg-green-700">Save Changes</button>
+                        <button id="download-pdf-btn" class="bg-blue-600 text-white py-2 px-6 rounded-lg hover:bg-blue-700">Download PDF</button>
+                    </div>
+                `;
+                openModal(payslipModal);
+
+                const otherDeductionsList = document.getElementById('other-deductions-list');
+                if (p.otherDeductions && Array.isArray(p.otherDeductions)) {
+                    p.otherDeductions.forEach(deduction => {
+                        const item = document.createElement('div');
+                        item.className = 'flex justify-between items-center py-1';
+                        item.innerHTML = `<span>${deduction.name}</span><input type="number" class="w-24 text-right border rounded px-1 other-deduction-amount" value="${deduction.amount.toFixed(2)}">`;
+                        otherDeductionsList.appendChild(item);
+                    });
+                }
+
+
+                // Add event listeners for live calculation
+                const updatePayslipTotals = () => {
+                    const grossSalary = p.grossSalary;
+                    const epf = parseFloat(document.getElementById('epf-edit').value) || 0;
+                    const paye = parseFloat(document.getElementById('paye-edit').value) || 0;
+                    const advance = p.advanceDeduction || 0;
+                    let otherDeductionsTotal = 0;
+                    document.querySelectorAll('.other-deduction-amount').forEach(input => {
+                        otherDeductionsTotal += parseFloat(input.value) || 0;
+                    });
+                    const totalDeductions = epf + paye + advance + otherDeductionsTotal;
+                    const netSalary = grossSalary - totalDeductions;
+                    document.getElementById('total-deductions-display').textContent = `-${formatCurrency(totalDeductions)}`;
+                    document.getElementById('net-salary-display').textContent = formatCurrency(netSalary);
+                };
+                
+                document.querySelectorAll('#epf-edit, #paye-edit, .other-deduction-amount').forEach(el => el.addEventListener('input', updatePayslipTotals));
+
+                
+                document.getElementById('add-deduction-btn').addEventListener('click', () => {
+                    const name = document.getElementById('new-deduction-name').value.trim();
+                    const amount = parseFloat(document.getElementById('new-deduction-amount').value);
+                    if (name && amount > 0) {
+                        const list = document.getElementById('other-deductions-list');
+                        const item = document.createElement('div');
+                        item.className = 'flex justify-between items-center py-1';
+                        item.innerHTML = `<span>${name}</span><input type="number" class="w-24 text-right border rounded px-1 other-deduction-amount" value="${amount.toFixed(2)}">`;
+                        list.appendChild(item);
+                        document.getElementById('new-deduction-name').value = '';
+                        document.getElementById('new-deduction-amount').value = '';
+                        item.querySelector('input').addEventListener('input', updatePayslipTotals);
+                        updatePayslipTotals();
+                    }
+                });
+
+                document.getElementById('download-pdf-btn').addEventListener('click', () => {
+                    const element = document.getElementById('payslip-to-print');
+                    const opt = { margin: 0.5, filename: `Payslip_${e.fullName}_${monthKey}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } };
+                    html2pdf().from(element).set(opt).save();
+                });
+
+                document.getElementById('save-payslip-btn').addEventListener('click', async () => {
+                    const docId = `${p.empId}_${monthKey.replace(/\s/g, '_')}`;
+                    const newEpf = parseFloat(document.getElementById('epf-edit').value) || 0;
+                    const newPaye = parseFloat(document.getElementById('paye-edit').value) || 0;
+                    
+                    const otherDeductions = [];
+                    const deductionItems = document.querySelectorAll('#other-deductions-list > div');
+                    deductionItems.forEach(item => {
+                        const name = item.querySelector('span').textContent;
+                        const amount = parseFloat(item.querySelector('input').value) || 0;
+                        if (name && amount > 0) otherDeductions.push({ name, amount });
+                    });
+
+                    const otherDeductionsTotal = otherDeductions.reduce((sum, d) => sum + d.amount, 0);
+                    const totalDeductions = newEpf + newPaye + (p.advanceDeduction || 0) + otherDeductionsTotal;
+                    const netSalary = p.grossSalary - totalDeductions;
+
+                    const updatedPayrollData = {
+                        epfEmployee: newEpf,
+                        payeTax: newPaye,
+                        otherDeductions: otherDeductions,
+                        totalDeductions: totalDeductions,
+                        netSalary: netSalary
+                    };
+
+                    try {
+                        const payrollDocRef = doc(db, "payroll", docId);
+                        await updateDoc(payrollDocRef, updatedPayrollData);
+                        alert('Payslip changes saved successfully!');
+                        closeModal(payslipModal);
+                    } catch (error) {
+                        console.error("Error saving payslip changes:", error);
+                        alert("Failed to save changes.");
+                    }
+                });
+            };
+
+            // --- COMMISSION MANAGEMENT ---
+            const commissionForm = document.getElementById('commission-form');
+            const calculateCommissionBtn = document.getElementById('calculate-commission-btn');
+
+            const resetCommissionForm = () => {
+                commissionForm.reset();
+                commissionForm.removeAttribute('data-id');
+                calculateCommissionBtn.textContent = 'Calculate & Save Commission';
+                calculateCommissionBtn.classList.replace('bg-yellow-500', 'bg-green-600');
+                calculateCommissionBtn.classList.replace('hover:bg-yellow-600', 'hover:bg-green-700');
+            };
+
+            document.getElementById('nav-commissions').addEventListener('click', resetCommissionForm);
+
+            calculateCommissionBtn.addEventListener('click', async () => {
+                if (!commissionForm.checkValidity()) { 
+                    alert('Please fill out all required fields.'); 
+                    commissionForm.reportValidity();
+                    return; 
+                }
+
+                const totalSales = parseFloat(document.getElementById('comm-total-sales').value) || 0;
+                const cashSales = parseFloat(document.getElementById('comm-cash-sales').value) || 0;
+                const chequesCashed = parseFloat(document.getElementById('comm-cheques-cashed').value) || 0;
+                const oldCash = parseFloat(document.getElementById('comm-old-cash').value) || 0;
+                const oldCheques = parseFloat(document.getElementById('comm-old-cheques-cashed').value) || 0;
+                const unrealizedCheques = parseFloat(document.getElementById('comm-unrealized-cheques').value) || 0;
+                const uncollectedBalances = parseFloat(document.getElementById('comm-uncollected-balances').value) || 0;
+                
+                const commissionableIncome = cashSales + chequesCashed + oldCash + oldCheques;
+
+                let commission = (commissionableIncome <= 2000000) ? commissionableIncome * 0.01 : (2000000 * 0.01) + ((commissionableIncome - 2000000) * 0.02);
+                
+                let incentive = 0;
+                if (totalSales >= 5000000) {
+                    incentive = 25000 + (Math.floor((4999999 - 3000000) / 500000) * 5000) + 50000;
+                    incentive += Math.floor((totalSales - 5000000) / 500000) * 5000;
+                } else if (totalSales >= 3000000) {
+                    incentive = 25000 + (Math.floor((totalSales - 3000000) / 500000) * 5000);
+                }
+
+                const totalCommission = commission + incentive;
+                
+                const commissionRecord = {
+                    month: document.getElementById('comm-month').value,
+                    empId: document.getElementById('comm-employee').value,
+                    totalSales,
+                    cashSales,
+                    chequesCashed,
+                    oldCash,
+                    oldCheques,
+                    unrealizedCheques,
+                    uncollectedBalances,
+                    commissionableIncome,
+                    commission,
+                    incentive,
+                    totalCommission
+                };
+
+                const editingId = commissionForm.dataset.id;
+                
+                try {
+                    if (editingId) {
+                        await updateDoc(doc(db, "commissions", editingId), commissionRecord);
+                        alert('Commission record updated successfully!');
+                    } else {
+                        await addDoc(collection(db, "commissions"), commissionRecord);
+                        alert('Commission calculated and saved!');
+                    }
+                    resetCommissionForm();
+                    switchPage('reports');
+                } catch (error) {
+                    console.error("Error saving commission: ", error);
+                    alert("Failed to save commission record.");
+                }
+            });
+
+            // --- REPORTS PAGE ---
+            let salesChart;
+            const renderReports = () => {
+                const commHistoryBody = document.getElementById('commission-history-table-body');
+                commHistoryBody.innerHTML = '';
+                commissionHistory.forEach(c => {
+                    const emp = employees.find(e => e.id === c.empId);
+                    commHistoryBody.innerHTML += `<tr class="bg-white border-b hover:bg-gray-50">
+                        <td class="px-4 py-2">${getMonthYearFromInput(c.month)}</td>
+                        <td class="px-4 py-2">${emp ? emp.fullName : 'N/A'}</td>
+                        <td class="px-4 py-2">${formatCurrency(c.totalCommission)}</td>
+                        <td class="px-4 py-2 text-sm space-x-2">
+                           <button class="text-blue-600 hover:text-blue-900" onclick="viewCommissionReport('${c.id}')">View</button>
+                           <button class="text-yellow-600 hover:text-yellow-900" onclick="recalculateCommission('${c.id}')">Recalculate</button>
+                           <button class="text-red-600 hover:text-red-900" onclick="deleteCommission('${c.id}')">Delete</button>
+                        </td>
+                    </tr>`;
+                });
+
+                const selectedMonth = document.getElementById('sales-report-month').value;
+                const selectedEmp = document.getElementById('sales-report-employee').value;
+                
+                let filteredCommissions = commissionHistory;
+                if (selectedMonth) filteredCommissions = filteredCommissions.filter(c => c.month === selectedMonth);
+                if (selectedEmp !== 'all') filteredCommissions = filteredCommissions.filter(c => c.empId === selectedEmp);
+
+                const salesByEmployee = employees.reduce((acc, emp) => {
+                    acc[emp.fullName] = filteredCommissions.filter(c => c.empId === emp.id).reduce((sum, c) => sum + c.totalSales, 0);
+                    return acc;
+                }, {});
+
+                const salesReportBody = document.getElementById('sales-report-table-body');
+                salesReportBody.innerHTML = '';
+                Object.entries(salesByEmployee).forEach(([name, sales]) => {
+                    if (sales > 0) salesReportBody.innerHTML += `<tr class="bg-white border-b"><td class="px-4 py-2">${name}</td><td class="px-4 py-2">${formatCurrency(sales)}</td></tr>`;
+                });
+
+                const ctx = document.getElementById('salesChart').getContext('2d');
+                if (salesChart) salesChart.destroy();
+                salesChart = new Chart(ctx, { type: 'bar', data: { labels: Object.keys(salesByEmployee), datasets: [{ label: 'Total Sales', data: Object.values(salesByEmployee), backgroundColor: 'rgba(22, 163, 74, 0.7)' }] }, options: { responsive: true, scales: { y: { beginAtZero: true } } } });
+            };
+            
+            document.getElementById('generate-sales-report-btn').addEventListener('click', renderReports);
+
+            window.viewCommissionReport = (commId) => {
+                const c = commissionHistory.find(rec => rec.id === commId);
+                const e = employees.find(emp => emp.id === c.empId);
+                if (!c || !e) { alert('Report data not found.'); return; }
+                
+                const totalCollected = (c.cashSales || 0) + (c.chequesCashed || 0) + (c.oldCash || 0) + (c.oldCheques || 0);
+                const chequeReceived = (c.chequesCashed || 0) + (c.unrealizedCheques || 0);
+
+                const commissionContent = document.getElementById('commission-report-content');
+                commissionContent.innerHTML = `
+                    <div id="commission-to-print">
+                        <div class="border-b-2 pb-4 mb-4 flex justify-between items-start"><h2 class="text-3xl font-bold text-blue-900">Commission Statement</h2><button class="text-gray-500 hover:text-gray-800 no-print close-modal-btn">&times;</button></div>
+                        <p class="text-gray-500 mb-4">For ${getMonthYearFromInput(c.month)}</p>
+                        <div class="grid grid-cols-2 gap-x-8 gap-y-2 mb-6"><div><strong>Recipient:</strong> ${e.fullName}</div><div><strong>Date Issued:</strong> ${new Date().toLocaleDateString('en-CA')}</div></div>
+                        <div class="space-y-2"><h4 class="text-lg font-semibold border-b mb-2 pb-1">Sales & Collection Summary</h4>
+                            <div class="flex justify-between"><span>Total Sales</span><span>${formatCurrency(c.totalSales)}</span></div>
+                            <div class="flex justify-between"><span>Total Collected (Cash & Cheque)</span><span>${formatCurrency(totalCollected)}</span></div>
+                            <div class="flex justify-between"><span>&nbsp;&nbsp;&nbsp; - Cash Received</span><span>${formatCurrency((c.cashSales || 0) + (c.oldCash || 0))}</span></div>
+                            <div class="flex justify-between"><span>&nbsp;&nbsp;&nbsp; - Cheque Received</span><span>${formatCurrency(chequeReceived)}</span></div>
+                            <div class="flex justify-between text-red-600"><span>Outstanding Balance</span><span>${formatCurrency(c.uncollectedBalances)}</span></div>
+                        </div>
+                        <div class="space-y-2 mt-4"><h4 class="text-lg font-semibold border-b mb-2 pb-1">Commission Payout Calculation</h4>
+                            <div class="flex justify-between"><span>Commissionable Income (Based on Realized Payments)</span><span>${formatCurrency(c.commissionableIncome)}</span></div>
+                            <div class="flex justify-between"><span>Sales Commission</span><span>${formatCurrency(c.commission)}</span></div>
+                            <div class="flex justify-between"><span>Incentive Bonus (Based on Total Sales)</span><span>${formatCurrency(c.incentive)}</span></div>
+                        </div>
+                        <div class="mt-6 border-t-2 pt-4"><div class="flex justify-between text-xl font-bold bg-gray-100 p-3 rounded-lg"><span>Total Payable Commission</span><span>${formatCurrency(c.totalCommission)}</span></div></div>
+                         <div class="mt-6 border-t pt-4 text-sm text-gray-600">
+                            <h4 class="text-md font-semibold mb-2">Important Notes</h4>
+                            <p class="mb-2 text-xs italic">Commissions for the following amounts will be calculated and paid in subsequent months upon collection or cheque realization.</p>
+                            <div class="flex justify-between py-1"><span>– Unrealized Cheques</span><span>${formatCurrency(c.unrealizedCheques || 0)}</span></div>
+                            <div class="flex justify-between py-1"><span>– Uncollected Balances</span><span>${formatCurrency(c.uncollectedBalances || 0)}</span></div>
+                        </div>
+                    </div>
+                    <div class="mt-8 text-center no-print"><button id="download-commission-pdf-btn" class="bg-green-600 text-white py-2 px-6 rounded-lg hover:bg-green-700">Download PDF</button></div>`;
+                
+                document.getElementById('download-commission-pdf-btn').addEventListener('click', () => {
+                    const element = commissionContent.querySelector('#commission-to-print');
+                    const opt = { margin: 0.5, filename: `CommissionReport_${e.fullName}_${c.month}.pdf`, image: { type: 'jpeg', quality: 0.98 }, html2canvas: { scale: 2 }, jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' } };
+                    html2pdf().from(element).set(opt).save();
+                });
+
+                openModal(commissionReportModal);
+            };
+
+            window.recalculateCommission = (commId) => {
+                const c = commissionHistory.find(rec => rec.id === commId);
+                if (!c) { alert('Commission record not found.'); return; }
+                
+                switchPage('commissions');
+
+                commissionForm.dataset.id = commId;
+                document.getElementById('comm-month').value = c.month;
+                document.getElementById('comm-employee').value = c.empId;
+                document.getElementById('comm-total-sales').value = c.totalSales;
+                document.getElementById('comm-cash-sales').value = c.cashSales || 0;
+                document.getElementById('comm-cheques-cashed').value = c.chequesCashed || 0;
+                document.getElementById('comm-old-cash').value = c.oldCash || 0;
+                document.getElementById('comm-old-cheques-cashed').value = c.oldCheques || 0;
+                document.getElementById('comm-unrealized-cheques').value = c.unrealizedCheques || 0;
+                document.getElementById('comm-uncollected-balances').value = c.uncollectedBalances || 0;
+
+                calculateCommissionBtn.textContent = 'Update Commission';
+                calculateCommissionBtn.classList.replace('bg-green-600', 'bg-yellow-500');
+                calculateCommissionBtn.classList.replace('hover:bg-green-700', 'hover:bg-yellow-600');
+            };
+
+            window.deleteCommission = async (commId) => {
+                if (confirm('Are you sure you want to permanently delete this commission record?')) {
+                    try {
+                        await deleteDoc(doc(db, "commissions", commId));
+                        alert('Commission record deleted.');
+                    } catch (error) {
+                        console.error("Error deleting commission record: ", error);
+                        alert("Failed to delete record.");
+                    }
+                }
+            };
+            
+            // --- DOCUMENT GENERATION ---
+            const documentTemplates = {
+                offerLetter: {
+                    title: "Offer Letter",
+                    render: (emp) => `<h1>Offer of Employment</h1><p>Date: ${today()}</p><p>Dear ${emp.fullName},</p><p>Signature Holdings (PVT) Ltd is pleased to offer you the position of <strong>${emp.designation}</strong>. We believe your skills and experience will be a valuable asset to our company.</p><p>Your anticipated start date is <strong>[START DATE]</strong>. Your initial salary will be ${formatCurrency(emp.basicSalary)} per month, plus allowances as discussed.</p><p>This offer is contingent upon successful completion of pre-employment checks. Please sign and return a copy of this letter by <strong>[EXPIRY DATE]</strong> to indicate your acceptance.</p><p>We look forward to welcoming you to the team.</p><p>Sincerely,<br/>The Management</p>`
+                },
+                appointmentLetter: {
+                    title: "Appointment Letter",
+                    render: (emp) => {
+                        const totalAllowances = (emp.allowances || 0) + (emp.foodAllowances || 0) + (emp.vehicleAllowances || 0) + (emp.fuelAllowances || 0) + (emp.transportAllowances || 0);
+                        const totalRemuneration = (emp.basicSalary || 0) + totalAllowances;
+                        return `<h1>Letter of Appointment</h1><p>Date: ${today()}</p><p>To:<br/>${emp.fullName}<br/>${emp.address}</p><p>Dear ${emp.fullName},</p><p>We are pleased to appoint you as <strong>${emp.designation}</strong> at Signature Holdings (PVT) Ltd, commencing on <strong>${emp.joiningDate}</strong>.</p><h2>1. Remuneration</h2><p>Your total monthly remuneration package will be as follows:</p><ul><li>Basic Salary: ${formatCurrency(emp.basicSalary)}</li><li>Allowances: ${formatCurrency(totalAllowances)}</li><li><strong>Total Gross Salary: ${formatCurrency(totalRemuneration)}</strong></li></ul><p>Your salary will be credited to your bank account at ${emp.bankName || '[Bank Name]'}, Account No: ${emp.bankAccount || '[Account Number]'}.</p><h2>2. Probation Period</h2><p>You will be on probation for a period of one (1) year from the date of joining. The company reserves the right to extend this period if necessary. Upon successful completion, your employment will be confirmed in writing.</p><h2>3. EPF/ETF Contributions</h2><p>The Company will contribute 12% for the Employees' Provident Fund (EPF) and 3% for the Employees' Trust Fund (ETF) from your gross salary. You will contribute 8% to the EPF, which will be deducted from your salary.</p><h2>4. Working Hours</h2><p>Your working hours will be from [START TIME] to [END TIME], Monday to Friday, with a one-hour lunch break.</p><h2>5. Leave</h2><p>You are entitled to leave as per the Shop and Office Employees Act of Sri Lanka, which includes 14 days of Annual Leave, 7 days of Casual Leave, and all statutory holidays.</p><h2>6. Termination and Resignation</h2><p>During probation, employment may be terminated by either party with one week's notice. After confirmation, termination requires one month's notice in writing from either side, or salary in lieu thereof.</p><h2>7. Confidentiality</h2><p>You are required to maintain the confidentiality of all company information both during and after your employment.</p><p>Please sign the duplicate of this letter as a token of your acceptance of these terms.</p><p>Yours faithfully,</p><p><br/><br/>...................................<br/>For Signature Holdings (PVT) Ltd</p><p><br/><br/>...................................<br/>${emp.fullName} (Accepted)</p>`
+                    }
+                },
+                welcomeLetter: {
+                    title: "Welcome Letter",
+                    render: (emp) => `<h1>Welcome to the Team!</h1><p>Date: ${emp.joiningDate}</p><p>Dear ${emp.fullName},</p><p>On behalf of the entire team at Signature Holdings (PVT) Ltd, I would like to extend a very warm welcome to you.</p><p>We are thrilled to have you join us as a <strong>${emp.designation}</strong>. We believe you will make a significant contribution to our company, and we look forward to a successful journey with you.</p><p>Your first day will be focused on orientation and introductions. Please report to [REPORTING MANAGER/HR] at [TIME].</p><p>Welcome aboard!</p><p>Sincerely,<br/>The Management</p>`
+                },
+                confirmationLetter: {
+                    title: "Confirmation Letter",
+                    render: (emp) => `<h1>Confirmation of Employment</h1><p>Date: ${today()}</p><p>Dear ${emp.fullName},</p><p>Further to your letter of appointment dated ${emp.joiningDate} and your successful completion of the probation period, we are pleased to confirm your employment in the position of <strong>${emp.designation}</strong>, effective from <strong>[CONFIRMATION DATE]</strong>.</p><p>All other terms and conditions of your employment remain unchanged.</p><p>We congratulate you and look forward to your continued contributions to Signature Holdings (PVT) Ltd.</p><p>Yours faithfully,<br/>For Signature Holdings (PVT) Ltd</p>`
+                },
+                probationExtension: {
+                    title: "Probation Extension Letter",
+                    render: (emp) => `<h1>Extension of Probation Period</h1><p>Date: ${today()}</p><p>Dear ${emp.fullName},</p><p>This is in reference to your performance during your probation period, which was due to end on [ORIGINAL END DATE].</p><p>While we appreciate your efforts, we have observed that certain areas require improvement before we can confirm your employment. Therefore, the management has decided to extend your probation period by a further <strong>[NUMBER] months</strong>, until <strong>[NEW END DATE]</strong>.</p><p>We trust that you will utilize this extension to demonstrate your capabilities to meet the standards required for the role of ${emp.designation}.</p><p>Sincerely,<br/>The Management</p>`
+                },
+                 warningLetter: {
+                    title: "Warning Letter",
+                    render: (emp) => `<h1>Warning Letter</h1><p>Date: ${today()}</p><p>To: ${emp.fullName} (${emp.empNo})</p><p>It has been brought to our attention that [REASON FOR WARNING, E.G., 'you have been late on multiple occasions', 'your performance on Project X was unsatisfactory']. This was specifically observed on the following dates: [LIST DATES/EXAMPLES].</p><p>This letter serves as a formal warning. We expect to see immediate and sustained improvement in this area. Failure to do so will result in further disciplinary action, up to and including termination of your employment.</p><p>Sincerely,<br/>HR Department</p>`
+                },
+                appraisalForm: {
+                    title: "Appraisal Form",
+                    render: (emp) => `<h1>Employee Performance Appraisal</h1><p><strong>Employee:</strong> ${emp.fullName}</p><p><strong>Designation:</strong> ${emp.designation}</p><p><strong>Appraisal Period:</strong> [START DATE] to [END DATE]</p><h2>Section 1: Performance Review (To be filled by Manager)</h2><p><strong>Key Strengths:</strong><br>[___]</p><p><strong>Areas for Improvement:</strong><br>[___]</p><h2>Section 2: Employee Comments</h2><p><strong>Comments on your performance and goals:</strong><br>[___]</p><h2>Section 3: Goals for Next Period</h2><p>[___]</p><p><br/><br/>...................................<br/>Employee Signature</p><p><br/><br/>...................................<br/>Manager Signature</p>`
+                },
+                 reprimandLetter: {
+                    title: "Reprimand Letter",
+                    render: (emp) => `<h1>Letter of Reprimand</h1><p>Date: ${today()}</p><p>To: ${emp.fullName}</p><p>This letter serves as a formal reprimand for a serious violation of company policy regarding [SPECIFIC POLICY VIOLATED] on [DATE OF INCIDENT].</p><p>Your actions, specifically [DESCRIBE ACTION], are unacceptable and will not be tolerated. This behavior is a serious breach of our code of conduct.</p><p>Be advised that any future violations of company policy will lead to immediate termination of your employment.</p><p>Sincerely,<br/>Management</p>`
+                },
+                resignationAcceptance: {
+                    title: "Resignation Acceptance",
+                    render: (emp) => `<h1>Acceptance of Resignation</h1><p>Date: ${today()}</p><p>Dear ${emp.fullName},</p><p>This letter is to formally accept your resignation from the position of <strong>${emp.designation}</strong>, which you tendered on [RESIGNATION DATE].</p><p>Your last working day with Signature Holdings (PVT) Ltd will be <strong>[LAST WORKING DAY]</strong>.</p><p>We wish you all the best in your future endeavors and thank you for your service to the company.</p><p>Sincerely,<br/>HR Department</p>`
+                },
+                leaveRequestForm: {
+                    title: "Leave Request Form",
+                    render: (emp) => `<h1>Leave Application Form</h1><p><strong>Employee Name:</strong> ${emp.fullName}</p><p><strong>Designation:</strong> ${emp.designation}</p><p><strong>Date of Request:</strong> ${today()}</p><p><strong>Type of Leave:</strong> [Annual / Casual / Medical / No-Pay]</p><p><strong>Leave From:</strong> [START DATE] &nbsp;&nbsp;&nbsp; <strong>To:</strong> [END DATE]</p><p><strong>Reason for Leave:</strong><br/>[___]</p><p><br/><br/>...................................<br/>Employee Signature</p><p><br/><br/>...................................<br/>Approved By (Manager)</p>`
+                },
+                salaryAdvanceRequest: {
+                    title: "Salary Advance Request",
+                    render: (emp) => `<h1>Salary Advance Request Form</h1><p><strong>To:</strong> The HR Department</p><p><strong>From:</strong> ${emp.fullName}</p><p><strong>Date:</strong> ${today()}</p><p>I, the undersigned, hereby request a salary advance of <strong>LKR [AMOUNT]</strong>.</p><p><strong>Reason for Request:</strong><br/>[___]</p><p>I understand and agree that this amount will be deducted from my next salary.</p><p><br/><br/>...................................<br/>Employee Signature</p><p><br/><br/>...................................<br/>Approved By</p>`
+                },
+                mobileHandover: {
+                    title: "Mobile Phone Handover",
+                    render: (emp) => `<h1>Asset Handover - Mobile Device</h1><p>This document confirms that <strong>${emp.fullName}</strong> has received the following company property:</p><ul><li><strong>Device Model:</strong> [PHONE MODEL e.g., iPhone 15]</li><li><strong>IMEI Number:</strong> [IMEI NUMBER]</li><li><strong>Asset Value:</strong> LKR [___]</li></ul><p>The employee is responsible for the safekeeping of this device. Any damage, other than normal wear and tear, will be assessed, and the cost of repair or replacement may be recovered from the employee's salary.</p><p><strong>Received By:</strong><br/><br/>...................................<br/>${emp.fullName}</p><p><strong>Issued By:</strong><br/><br/>...................................<br/>HR Department</p>`
+                },
+                 simHandover: {
+                    title: "SIM Card Handover",
+                    render: (emp) => `<h1>Asset Handover - SIM Card</h1><p>This is to certify that <strong>${emp.fullName}</strong> has been issued a company SIM card with the following details:</p><ul><li><strong>Mobile Number:</strong> [MOBILE NUMBER]</li><li><strong>Network Provider:</strong> [PROVIDER]</li></ul><p>The employee agrees to use this SIM card for official business purposes only. The company reserves the right to monitor usage. The employee is responsible for the safekeeping of this SIM card.</p><p><strong>Received By:</strong><br/><br/>...................................<br/>${emp.fullName}</p><p><strong>Issued By:</strong><br/><br/>...................................<br/>HR Department</p>`
+                }
+            };
+
+            const getEmployeeById = (id) => employees.find(e => e.id === id);
+
+            const openDocumentPreview = (html, filenameBase = "Document") => {
+                const modal = document.getElementById('document-preview-modal');
+                const contentEl = document.getElementById('document-content');
+                contentEl.innerHTML = html;
+                openModal(modal);
+
+                const downloadBtn = document.getElementById('download-doc-btn');
+                const newBtn = downloadBtn.cloneNode(true);
+                downloadBtn.parentNode.replaceChild(newBtn, downloadBtn);
+
+                newBtn.addEventListener('click', () => {
+                    const header = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>${filenameBase}</title></head><body>`;
+                    const footer = `</body></html>`;
+                    const blob = new Blob([header + html + footer], { type: 'application/msword' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${filenameBase}.doc`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                });
+            };
+
+            window.generateDocument = (employeeId, templateKey) => {
+                const emp = getEmployeeById(employeeId);
+                const tpl = documentTemplates[templateKey];
+                if (!emp || !tpl) {
+                    alert("Missing employee data or document template.");
+                    return;
+                }
+                const html = tpl.render(emp);
+                openDocumentPreview(html, `${tpl.title.replace(/\s+/g, '_')}_${emp.fullName}`);
+            };
+
+            docEmployeeSelector.addEventListener('change', (e) => {
+                const employeeId = e.target.value;
+                documentButtonsContainer.innerHTML = '';
+                if (!employeeId) {
+                    documentButtonsContainer.innerHTML = '<div class="text-gray-500 text-sm md:col-span-3">Select an employee to see available document templates.</div>';
+                    return;
+                }
+                const keys = Object.keys(documentTemplates);
+                 if (keys.length === 0) {
+                    documentButtonsContainer.innerHTML = '<div class="text-gray-500 text-sm md:col-span-3">No document templates configured.</div>';
+                    return;
+                }
+                Object.keys(documentTemplates).forEach(key => {
+                    const button = document.createElement('button');
+                    button.textContent = documentTemplates[key].title;
+                    button.className = "bg-gray-200 text-gray-800 py-3 px-4 rounded-lg hover:bg-gray-300 transition duration-200";
+                    button.onclick = () => generateDocument(employeeId, key);
+                    documentButtonsContainer.appendChild(button);
+                });
+            });
+
+            // --- DASHBOARD ---
+            let payrollChart;
+            const renderDashboard = () => {
+                document.getElementById('dashboard-total-employees').textContent = employees.length;
+                document.getElementById('dashboard-total-designations').textContent = designations.length;
+                const monthKey = getMonthYearKey();
+                const currentPayroll = payrollHistory[monthKey] || [];
+                const totalPayroll = currentPayroll.reduce((sum, p) => sum + p.netSalary, 0);
+                document.getElementById('dashboard-total-payroll').textContent = formatCurrency(totalPayroll);
+                
+                const currentMonthInput = new Date().toISOString().slice(0, 7);
+                const totalCommissions = commissionHistory.filter(c => c.month === currentMonthInput).reduce((sum, c) => sum + c.totalCommission, 0);
+                document.getElementById('dashboard-total-commissions').textContent = formatCurrency(totalCommissions);
+
+                const ctx = document.getElementById('payrollChart').getContext('2d');
+                const payrollByDesignation = designations.map(d => currentPayroll.filter(p => employees.find(e => e.id === p.empId)?.designation === d.name).reduce((sum, p) => sum + p.grossSalary, 0));
+                if (payrollChart) payrollChart.destroy();
+                payrollChart = new Chart(ctx, { type: 'bar', data: { labels: designations.map(d => d.name), datasets: [{ label: 'Gross Payroll by Designation', data: payrollByDesignation, backgroundColor: 'rgba(37, 99, 235, 0.7)' }] }, options: { responsive: true, scales: { y: { beginAtZero: true, ticks: { callback: (v) => 'LKR ' + v / 1000 + 'k' } } } } });
+            };
+
+            // --- REAL-TIME LISTENERS ---
+            const init = () => {
+                onSnapshot(collection(db, "employees"), (snapshot) => {
+                    employees = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).sort((a, b) => a.empNo.localeCompare(b.empNo));
+                    renderEmployees();
+                    renderDashboard();
+                }, (error) => console.error("Error listening to employees:", error));
+
+                onSnapshot(collection(db, "designations"), (snapshot) => {
+                    designations = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).sort((a, b) => a.name.localeCompare(b.name));
+                    renderDesignations();
+                    renderDashboard();
+                }, (error) => console.error("Error listening to designations:", error));
+
+                onSnapshot(collection(db, "leaves"), (snapshot) => {
+                    leaveRecords = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                    renderLeaves();
+                }, (error) => console.error("Error listening to leaves:", error));
+                
+                onSnapshot(collection(db, "advances"), (snapshot) => {
+                    advanceHistory = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                    renderAdvances();
+                }, (error) => console.error("Error listening to advances:", error));
+
+                onSnapshot(collection(db, "payroll"), (snapshot) => {
+                    payrollHistory = {};
+                    snapshot.docs.forEach(doc => {
+                        const payroll = doc.data();
+                        if (!payrollHistory[payroll.monthKey]) payrollHistory[payroll.monthKey] = [];
+                        payrollHistory[payroll.monthKey].push(payroll);
+                    });
+                    renderPayroll();
+                    renderDashboard();
+                }, (error) => console.error("Error listening to payroll:", error));
+
+                onSnapshot(collection(db, "commissions"), (snapshot) => {
+                    commissionHistory = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })).sort((a, b) => b.month.localeCompare(a.month));
+                    renderReports();
+                    renderDashboard();
+                }, (error) => console.error("Error listening to commissions:", error));
+
+                // Set default month for inputs
+                const currentMonth = new Date().toISOString().slice(0, 7);
+                document.getElementById('comm-month').value = currentMonth;
+                document.getElementById('sales-report-month').value = currentMonth;
+                document.getElementById('payroll-month-selector').value = currentMonth;
+                switchPage('dashboard');
+            };
+
+            init();
+        };
+
+        // --- LOGIN LOGIC ---
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (passwordInput.value === 'helloworld123') {
+                loginScreen.style.display = 'none';
+                mainContent.style.display = 'flex'; // Use flex to show sidebar and main content
+                runApp(); // Initialize the main application logic
+            } else {
+                loginError.classList.remove('hidden');
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        });
+
+        // Main execution block: Authenticate silently with Firebase first.
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // Firebase is ready. The user is waiting on the password screen.
+                console.log("Firebase anonymous auth successful.", user.uid);
+            } else {
+                signInAnonymously(auth).catch((error) => {
+                    console.error("Anonymous sign-in failed:", error);
+                    alert("Could not connect to the database services. Please check your internet connection.");
+                });
+            }
+        });
+
+    </script>
+</body>
+</html>
+
